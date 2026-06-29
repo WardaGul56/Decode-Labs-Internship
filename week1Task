@@ -1,0 +1,138 @@
+#include <iostream>
+#include <string>
+#include <cctype>
+#include <algorithm>
+#include <unordered_set>
+#include <vector>
+
+using namespace std;
+
+// Common passwords blocklist
+const unordered_set<string> COMMON_PASSWORDS = {
+    "password", "password123", "123456", "12345678", "qwerty",
+    "abc123", "111111", "letmein", "welcome", "monkey",
+    "dragon", "master", "sunshine", "princess", "admin",
+    "iloveyou", "passw0rd", "superman", "batman", "football"
+};
+
+// Report struct
+struct PasswordReport {
+    int length = 0;
+    bool has_upper = false;
+    bool has_digit = false;
+    bool has_symbol = false;
+    bool is_common = false;
+    int score = 0;
+    string strength;
+    vector<string> feedback;
+};
+
+// Checks if a character is a symbol
+bool isSymbol(char c) {
+    const string symbols = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~";
+    return symbols.find(c) != string::npos;
+}
+
+// Evaluate password strength
+PasswordReport checkStrength(const string& password) {
+    PasswordReport report;
+
+    report.length = password.length();
+
+    report.has_upper = any_of(password.begin(), password.end(),
+        [](unsigned char c) { return isupper(c); });
+
+    report.has_digit = any_of(password.begin(), password.end(),
+        [](unsigned char c) { return isdigit(c); });
+
+    report.has_symbol = any_of(password.begin(), password.end(), isSymbol);
+
+    string lower = password;
+    transform(lower.begin(), lower.end(), lower.begin(),
+        [](unsigned char c) { return tolower(c); });
+
+    report.is_common = COMMON_PASSWORDS.count(lower);
+
+    if (report.length < 8) {
+        report.strength = "Weak";
+        report.feedback.push_back("Password must be at least 8 characters long.");
+        return report;
+    }
+
+    if (report.is_common) {
+        report.strength = "Weak";
+        report.feedback.push_back("This is a commonly used password.");
+        return report;
+    }
+
+    report.score = report.has_upper + report.has_digit + report.has_symbol;
+
+    if (!report.has_upper)
+        report.feedback.push_back("Add at least one uppercase letter.");
+
+    if (!report.has_digit)
+        report.feedback.push_back("Add at least one number.");
+
+    if (!report.has_symbol)
+        report.feedback.push_back("Add at least one special character.");
+
+    if (report.score == 3) {
+        report.strength = "Strong";
+        report.feedback.push_back("Password meets all security requirements.");
+    }
+    else if (report.score == 2) {
+        report.strength = "Medium";
+        report.feedback.push_back("Good password, but it could be stronger.");
+    }
+    else {
+        report.strength = "Weak";
+        report.feedback.push_back("Password is too simple.");
+    }
+
+    return report;
+}
+
+// Display the report
+void displayReport(const PasswordReport& r) {
+    cout << "\nPassword Report\n";
+    cout << "---------------\n";
+    cout << "Length: " << r.length << " characters\n";
+    cout << "Uppercase: " << (r.has_upper ? "Yes" : "No") << endl;
+    cout << "Digit: " << (r.has_digit ? "Yes" : "No") << endl;
+    cout << "Symbol: " << (r.has_symbol ? "Yes" : "No") << endl;
+    cout << "Common Password: " << (r.is_common ? "Yes" : "No") << endl;
+    cout << "Strength: " << r.strength << endl;
+
+    cout << "\nSuggestions:\n";
+    for (const auto& line : r.feedback) {
+        cout << "- " << line << endl;
+    }
+
+    cout << endl;
+}
+
+int main() {
+    cout << "Password Strength Checker\n";
+
+    string password;
+
+    while (true) {
+        cout << "\nEnter a password (or type 'quit' to exit): ";
+        getline(cin, password);
+
+        if (password == "quit" || password == "q") {
+            cout << "\nProgram ended.\n";
+            break;
+        }
+
+        if (password.empty()) {
+            cout << "Please enter a password.\n";
+            continue;
+        }
+
+        PasswordReport report = checkStrength(password);
+        displayReport(report);
+    }
+
+    return 0;
+}
