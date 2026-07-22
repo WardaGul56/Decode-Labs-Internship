@@ -1,0 +1,211 @@
+#include <iostream>
+#include <string>
+#include <vector>
+using namespace std;
+
+struct Finding
+{
+    string category;
+    string issue;
+    string risk;
+    string remediation;
+    string status; // PASS or FAIL
+};
+
+int main()
+{
+    vector<Finding> findings;
+    string response;
+    int failCount = 0;
+
+    cout << "========================================\n";
+    cout << "      SYSTEM VULNERABILITY ASSESSMENT\n";
+    cout << "========================================\n\n";
+
+    // SECTION 1
+    cout << "--- Section 1: Password & MFA ---\n";
+
+    cout << "Do you use a password with 12+ characters, mixed case, numbers, and symbols? (y/n): ";
+    cin >> response;
+    if (response == "y" || response == "Y")
+        findings.push_back({"Password & MFA", "Password strength", "Weak passwords allow brute force", "Use 12+ character complex passwords", "PASS"});
+    else
+    {
+        findings.push_back({"Password & MFA", "Password strength", "Weak passwords allow brute force", "Use 12+ character complex passwords", "FAIL"});
+        failCount++;
+    }
+
+    cout << "Do you use MFA/2FA on your accounts? (y/n): ";
+    cin >> response;
+    if (response == "y" || response == "Y")
+        findings.push_back({"Password & MFA", "MFA enabled", "No MFA increases account takeover risk", "Enable MFA on all accounts", "PASS"});
+    else
+    {
+        findings.push_back({"Password & MFA", "MFA enabled", "No MFA increases account takeover risk", "Enable MFA on all accounts", "FAIL"});
+        failCount++;
+    }
+
+    cout << "Do you have a password manager? (y/n): ";
+    cin >> response;
+    if (response == "y" || response == "Y")
+        findings.push_back({"Password & MFA", "Password manager", "Password reuse risks credential stuffing", "Use a password manager", "PASS"});
+    else
+    {
+        findings.push_back({"Password & MFA", "Password manager", "Password reuse risks credential stuffing", "Use a password manager", "FAIL"});
+        failCount++;
+    }
+
+    // SECTION 2
+    cout << "\n--- Section 2: Patch Management ---\n";
+
+    cout << "Is your operating system fully updated? (y/n): ";
+    cin >> response;
+    if (response == "y" || response == "Y")
+        findings.push_back({"Patch Management", "OS updates", "Outdated OS has unpatched vulnerabilities", "Enable automatic updates", "PASS"});
+    else
+    {
+        findings.push_back({"Patch Management", "OS updates", "Outdated OS has unpatched vulnerabilities", "Enable automatic updates", "FAIL"});
+        failCount++;
+    }
+
+    cout << "Are your browsers and plugins updated? (y/n): ";
+    cin >> response;
+    if (response == "y" || response == "Y")
+        findings.push_back({"Patch Management", "Browser/plugin updates", "Outdated browsers expose to web exploits", "Update browsers and remove unused plugins", "PASS"});
+    else
+    {
+        findings.push_back({"Patch Management", "Browser/plugin updates", "Outdated browsers expose to web exploits", "Update browsers and remove unused plugins", "FAIL"});
+        failCount++;
+    }
+
+    cout << "Do you restart your system to apply updates? (y/n): ";
+    cin >> response;
+    if (response == "y" || response == "Y")
+        findings.push_back({"Patch Management", "Update reboot discipline", "Pending reboots leave patches unapplied", "Restart after updates", "PASS"});
+    else
+    {
+        findings.push_back({"Patch Management", "Update reboot discipline", "Pending reboots leave patches unapplied", "Restart after updates", "FAIL"});
+        failCount++;
+    }
+
+    // SECTION 3
+    cout << "\n--- Section 3: User & Human Perimeter ---\n";
+
+    cout << "Do you lock your screen when stepping away? (y/n): ";
+    cin >> response;
+    if (response == "y" || response == "Y")
+        findings.push_back({"User Perimeter", "Screen lock", "Unattended screen risks unauthorized access", "Use Win+L (Windows) or Ctrl+Cmd+Q (Mac)", "PASS"});
+    else
+    {
+        findings.push_back({"User Perimeter", "Screen lock", "Unattended screen risks unauthorized access", "Use Win+L (Windows) or Ctrl+Cmd+Q (Mac)", "FAIL"});
+        failCount++;
+    }
+
+    cout << "Do you check sender addresses before clicking email links? (y/n): ";
+    cin >> response;
+    if (response == "y" || response == "Y")
+        findings.push_back({"User Perimeter", "Phishing awareness", "Phishing leads to credential theft/malware", "Verify sender and hover over links before clicking", "PASS"});
+    else
+    {
+        findings.push_back({"User Perimeter", "Phishing awareness", "Phishing leads to credential theft/malware", "Verify sender and hover over links before clicking", "FAIL"});
+        failCount++;
+    }
+
+    cout << "Do you have a backup strategy for important files? (y/n): ";
+    cin >> response;
+    if (response == "y" || response == "Y")
+        findings.push_back({"User Perimeter", "Backup strategy", "No backups = permanent data loss from ransomware", "Follow 3-2-1 backup rule", "PASS"});
+    else
+    {
+        findings.push_back({"User Perimeter", "Backup strategy", "No backups = permanent data loss from ransomware", "Follow 3-2-1 backup rule", "FAIL"});
+        failCount++;
+    }
+
+    // SECTION 4
+    cout << "\n--- Section 4: Network & Endpoint Security ---\n";
+
+    cout << "Is your firewall enabled? (y/n): ";
+    cin >> response;
+    if (response == "y" || response == "Y")
+        findings.push_back({"Network & Endpoint", "Firewall", "No firewall allows unauthorized network access", "Enable OS firewall or use third-party", "PASS"});
+    else
+    {
+        findings.push_back({"Network & Endpoint", "Firewall", "No firewall allows unauthorized network access", "Enable OS firewall or use third-party", "FAIL"});
+        failCount++;
+    }
+
+    cout << "Do you have antivirus/endpoint protection running? (y/n): ";
+    cin >> response;
+    if (response == "y" || response == "Y")
+        findings.push_back({"Network & Endpoint", "Antivirus/EDR", "No AV leaves system exposed to malware", "Install and keep AV definitions updated", "PASS"});
+    else
+    {
+        findings.push_back({"Network & Endpoint", "Antivirus/EDR", "No AV leaves system exposed to malware", "Install and keep AV definitions updated", "FAIL"});
+        failCount++;
+    }
+
+    cout << "Is your Wi-Fi using WPA2 or WPA3 encryption? (y/n): ";
+    cin >> response;
+    if (response == "y" || response == "Y")
+        findings.push_back({"Network & Endpoint", "Wi-Fi encryption", "Weak Wi-Fi encryption allows eavesdropping", "Use WPA2/WPA3, avoid WEP/open networks", "PASS"});
+    else
+    {
+        findings.push_back({"Network & Endpoint", "Wi-Fi encryption", "Weak Wi-Fi encryption allows eavesdropping", "Use WPA2/WPA3, avoid WEP/open networks", "FAIL"});
+        failCount++;
+    }
+
+    // REPORT
+    cout << "\n========================================\n";
+    cout << "      VULNERABILITY ASSESSMENT REPORT\n";
+    cout << "========================================\n\n";
+
+    cout << "System Assessed: User's Primary Computer\n";
+    cout << "Date: 2026-07-22\n";
+    cout << "Total Checks: " << findings.size() << endl;
+    cout << "Passed: " << findings.size() - failCount << endl;
+    cout << "Failed: " << failCount << endl;
+    cout << "Security Score: " << (findings.size() - failCount) * 100 / findings.size() << "%\n\n";
+
+    cout << "--- FINDINGS ---\n\n";
+
+    for (int i = 0; i < findings.size(); i++)
+    {
+        cout << i + 1 << ". "
+             << findings[i].status << " | "
+             << findings[i].category << " | "
+             << findings[i].issue << endl;
+
+        if (findings[i].status == "FAIL")
+        {
+            cout << "Risk: " << findings[i].risk << endl;
+            cout << "Remediation: " << findings[i].remediation << endl;
+        }
+
+        cout << endl;
+    }
+
+    cout << "--- TOP 3 SECURITY FLAWS & REMEDIATIONS ---\n\n";
+
+    int flawNum = 1;
+
+    for (int i = 0; i < findings.size() && flawNum <= 3; i++)
+    {
+        if (findings[i].status == "FAIL")
+        {
+            cout << "Flaw " << flawNum << ": " << findings[i].issue << endl;
+            cout << "Fix: " << findings[i].remediation << endl << endl;
+            flawNum++;
+        }
+    }
+
+    if (flawNum == 1)
+    {
+        cout << "No critical flaws found. System is well-hardened.\n\n";
+    }
+
+    cout << "========================================\n";
+    cout << "END OF REPORT\n";
+    cout << "========================================\n";
+
+    return 0;
+}
