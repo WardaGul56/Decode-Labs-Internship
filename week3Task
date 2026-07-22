@@ -1,0 +1,57 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main()
+{
+    string message;
+
+    cout << "Enter email/message:\n";
+    getline(cin, message);
+
+    bool phishing = false;
+
+    cout << "\nRed Flags Found:\n";
+
+    if (message.find("http") != string::npos)
+    {
+        cout << "- Suspicious Link\n";
+        phishing = true;
+    }
+
+    if (message.find("password") != string::npos)
+    {
+        cout << "- Asking for Password\n";
+        phishing = true;
+    }
+
+    if (message.find("bank") != string::npos)
+    {
+        cout << "- Mentions Bank\n";
+        phishing = true;
+    }
+
+    if (message.find("urgent") != string::npos)
+    {
+        cout << "- Uses Urgent Language\n";
+        phishing = true;
+    }
+
+    if (message.find("click") != string::npos)
+    {
+        cout << "- Requests Clicking a Link\n";
+        phishing = true;
+    }
+
+    if (phishing)
+    {
+        cout << "\nResult: Possible Phishing Message\n";
+        cout << "Reason: It contains suspicious links or keywords that may be used to steal personal information.\n";
+    }
+    else
+    {
+        cout << "\nResult: No phishing indicators found.\n";
+    }
+
+    return 0;
+}
